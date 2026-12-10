@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romeo — Full-Stack Roblox Systems</title>
+  <meta name="description" content="Romeo. Four years of production Luau. Horror, combat, simulators, and UI systems. Clean architecture. Available for hire." />
+  <meta name="theme-color" content="#030304" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="logo">ROMEO</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#approach">Approach</a>
+        <a href="#services">Services</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#work">Work</a>
+    <a href="#approach">Approach</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">FULL-STACK LUAU · 4 YEARS</p>
+        <h1>I build systems<br>that don’t break.</h1>
+        <p class="hero-lead">
+          Horror. Combat. Simulators. UI.<br>
+          Architecture that stays clean after the first version ships.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start a project</a>
+          <a href="#work" class="btn btn-ghost">View work</a>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <span class="meta-label">Discord</span>
+            <span class="meta-value">romeothestar</span>
+          </div>
+          <div>
+            <span class="meta-label">Roblox</span>
+            <span class="meta-value">XxromiostarxX</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STRIP -->
+    <section class="strip">
+      <div class="container">
+        <div class="strip-grid">
+          <div class="strip-item">
+            <strong>4+</strong>
+            <span>Years pure Luau</span>
+          </div>
+          <div class="strip-item">
+            <strong>Full-stack</strong>
+            <span>Client + server</span>
+          </div>
+          <div class="strip-item">
+            <strong>Self-taught</strong>
+            <span>No crutches</span>
+          </div>
+          <div class="strip-item">
+            <strong>Available</strong>
+            <span>Robux · Gift cards</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-left">
+            <p class="section-label">ABOUT</p>
+            <h2>I treat Roblox<br>like a real engine.</h2>
+          </div>
+          <div class="about-right">
+            <p>
+              Most Roblox codebases start clean and slowly rot. I write systems with clear ownership, predictable data flow, and boundaries that stay maintainable.
+            </p>
+            <p>
+              Four years of pure Luau before AI existed as a tool. That foundation still shows in how I structure modules, handle state, and keep performance honest.
+            </p>
+            <p>
+              I use modern tools where they actually help — never as a replacement for understanding the problem.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">WORK</p>
+          <h2>Systems I ship.</h2>
+        </div>
+
+        <div class="work-list">
+          <article class="work-item">
+            <span class="work-tag">Horror</span>
+            <div class="work-body">
+              <h3>Atmosphere & AI systems</h3>
+              <p>Stalker behavior, tension loops, dynamic lighting, and player state machines designed to create dread through systems — not cheap jumpscares.</p>
+              <ul>
+                <li>Behavior-driven enemy AI</li>
+                <li>Client prediction + server validation</li>
+                <li>Performance-conscious architecture</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <span class="work-tag">Combat</span>
+            <div class="work-body">
+              <h3>Fight frameworks</h3>
+              <p>From responsive melee to ability-driven combat. Focus on feel, feedback timing, and fairness under latency.</p>
+              <ul>
+                <li>Combo & ability systems</li>
+                <li>Hit validation & lag compensation</li>
+                <li>Clean VFX / SFX integration</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <span class="work-tag">Simulators</span>
+            <div class="work-body">
+              <h3>Progression engines</h3>
+              <p>Core loops, DataStore architecture, and monetization systems that scale without becoming unmaintainable.</p>
+              <ul>
+                <li>Session-safe DataStore patterns</li>
+                <li>Rebirth / prestige systems</li>
+                <li>Pet, egg, inventory systems</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <span class="work-tag">UI</span>
+            <div class="work-body">
+              <h3>Player interfaces</h3>
+              <p>Inventories, hotbars, menus, and feedback systems that feel native to Roblox while still looking intentional.</p>
+              <ul>
+                <li>Responsive inventory systems</li>
+                <li>Animated feedback that doesn’t fight the player</li>
+                <li>Mobile + desktop ready</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="section approach" id="approach">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">APPROACH</p>
+          <h2>How the work happens.</h2>
+        </div>
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="step-num">01</span>
+            <h3>Scope clearly</h3>
+            <p>Define exactly what the system needs to do and what success looks like before any code is written.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">02</span>
+            <h3>Architecture first</h3>
+            <p>Module boundaries, data flow, and ownership model designed so the system stays maintainable.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">03</span>
+            <h3>Build & iterate</h3>
+            <p>Core functionality ships early. We refine feel, edge cases, and polish with clear communication.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">04</span>
+            <h3>Hand-off clean</h3>
+            <p>You get readable systems with clear extension points — not a black box only I understand.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">SERVICES</p>
+          <h2>Ways to work together.</h2>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <h3>Full system builds</h3>
+            <p>End-to-end implementation of combat, horror, simulator, or UI systems — from architecture to production-ready code.</p>
+          </div>
+          <div class="service-card">
+            <h3>Architecture & refactor</h3>
+            <p>Your systems are becoming hard to extend. I restructure them so new features can be added cleanly.</p>
+          </div>
+          <div class="service-card">
+            <h3>Feature implementation</h3>
+            <p>You have a solid foundation. You need a specific system designed and integrated properly.</p>
+          </div>
+          <div class="service-card featured">
+            <span class="featured-badge">Most common</span>
+            <h3>Ongoing collaboration</h3>
+            <p>Longer-term work where I own systems and iterate with you as the game evolves.</p>
+          </div>
+        </div>
+        <p class="payment-line">
+          Accepted: <strong>Robux</strong> · <strong>Gift Cards</strong><br>
+          Clear scope before work begins. No surprise invoices.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <p class="section-label">CONTACT</p>
+          <h2>Tell me what you’re building.</h2>
+          <p class="contact-lead">
+            Send a short description of the game, the system you need, and any constraints. I’ll tell you if I’m the right fit and how I’d approach it.
+          </p>
+          <div class="contact-methods">
+            <div class="contact-row">
+              <div>
+                <span class="contact-platform">Discord</span>
+                <span class="contact-handle">romeothestar</span>
+              </div>
+              <span class="contact-pref">Preferred</span>
+            </div>
+            <div class="contact-row">
+              <div>
+                <span class="contact-platform">Roblox</span>
+                <span class="contact-handle">XxromiostarxX</span>
+              </div>
+              <span class="contact-pref">Also fine</span>
+            </div>
+          </div>
+          <p class="contact-note">Fastest response on Discord. Include enough context for a useful first reply.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="logo">ROMEO</span>
+        <span class="footer-meta">Full-stack Luau systems</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

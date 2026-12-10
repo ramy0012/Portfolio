@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #050505;
+  --color-stone: #e7e5e1;
+  --color-ash: #8f8b85;
+  --color-mist: #5e5b56;
+  --color-panel: #090909;
+  --color-panel-2: #101010;
+  --color-line: #1e1e1c;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-stone);
+    font-family: var(--font-sans);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: #e7e5e1;
+    color: #050505;
+  }
+}
+
+.hero-veil {
+  background: linear-gradient(
+    90deg,
+    rgb(5 5 5 / 0.82) 0%,
+    rgb(5 5 5 / 0.55) 32%,
+    rgb(5 5 5 / 0.12) 62%,
+    rgb(5 5 5 / 0.28) 100%
+  );
+}
+
+@media (max-width: 768px) {
+  .hero-veil {
+    background: linear-gradient(
+      180deg,
+      rgb(5 5 5 / 0.25) 0%,
+      rgb(5 5 5 / 0.55) 42%,
+      #050505 100%
+    );
+  }
+}
+
+.hero-shot {
+  transform: scale(1.08);
+  animation: drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(-2.5%, -1.5%, 0);
+  }
+}
+
+.press {
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.press:hover {
+  transform: translateY(-2px);
+}
+
+.press:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.press-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.press-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 48%, transparent 64%);
+  transform: translateX(-120%);
+}
+
+.press-fill:hover::after {
+  animation: sheen 0.7s ease;
+}
+
+@keyframes sheen {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+.lift {
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+
+.lift:hover {
+  transform: translateY(-4px);
+  border-color: #3a3936;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-shot,
+  .press,
+  .press-fill::after,
+  .lift {
+    animation: none;
+    transition: none;
+  }
+}

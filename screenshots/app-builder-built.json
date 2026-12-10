@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Romeo — Full-Stack Roblox Systems",
+      "hasCanvas": false,
+      "bodyTextLen": 2961,
+      "bodyTextHash": "3e67044788272a7e412453841c709a50bb7de3f874612205f0950f979c7dd18c",
+      "bodyTextPrefix": "ROMEO Work Approach Services Contact FULL-STACK LUAU · 4 YEARS I",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Romeo — Full-Stack Roblox Systems",
+      "hasCanvas": false,
+      "bodyTextLen": 2910,
+      "bodyTextHash": "27979e1da4982644ec3cf17feb1f8adc77060ca33cac380fa0d067c4a445c331",
+      "bodyTextPrefix": "ROMEO FULL-STACK LUAU · 4 YEARS I build systems that don’t break",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}
