@@ -10,42 +10,58 @@ const nav = [
   { href: "#services", label: "Services" },
 ];
 
-const workAreas = [
+const systemStudies = [
   {
-    tag: "01 / HORROR",
-    title: "Atmosphere & AI",
-    body: "Stalker behavior, tension loops, dynamic lighting, and player state machines. Build dread through the systems, not cheap jumpscares.",
-    points: [
-      "Behavior-driven enemy AI",
-      "Client prediction + server validation",
-      "Performance-conscious architecture",
+    name: "Horror",
+    category: "AI / STATE DESIGN",
+    title: "Build tension through behavior.",
+    description:
+      "A clear enemy state flow makes encounters feel deliberate. The pacing comes from what the system knows, when it reacts, and how it recovers.",
+    steps: [
+      { title: "Observe", detail: "Read the environment" },
+      { title: "Investigate", detail: "Track last known state" },
+      { title: "Pursue", detail: "Commit to a target" },
+      { title: "Recover", detail: "Reset with purpose" },
     ],
   },
   {
-    tag: "02 / COMBAT",
-    title: "Responsive combat",
-    body: "Melee and ability-driven frameworks shaped around feel, timing, and fairness under latency.",
-    points: [
-      "Combo & ability systems",
-      "Hit validation & lag compensation",
-      "VFX / SFX integration",
+    name: "Combat",
+    category: "INPUT / VALIDATION",
+    title: "Make every action feel fair.",
+    description:
+      "Responsive combat connects player intent to clear timing windows, trusted hit checks, and feedback that confirms what happened.",
+    steps: [
+      { title: "Input", detail: "Capture player intent" },
+      { title: "Window", detail: "Resolve timing" },
+      { title: "Validate", detail: "Confirm the hit" },
+      { title: "Respond", detail: "Sync player feedback" },
     ],
   },
   {
-    tag: "03 / SIMULATORS",
-    title: "Progression systems",
-    body: "Core loops, DataStore architecture, and monetization designed to remain understandable as a game grows.",
-    points: [
-      "Session-safe DataStore patterns",
-      "Rebirth / prestige systems",
-      "Pet, egg, inventory systems",
+    name: "Progression",
+    category: "ECONOMY / DATA",
+    title: "Make progress dependable.",
+    description:
+      "A progression loop is easier to extend when rewards, server-side rules, persistence, and the next goal each have a clear place.",
+    steps: [
+      { title: "Earn", detail: "Complete an action" },
+      { title: "Verify", detail: "Apply game rules" },
+      { title: "Persist", detail: "Save player progress" },
+      { title: "Continue", detail: "Set the next goal" },
     ],
   },
   {
-    tag: "04 / UI",
-    title: "Player interfaces",
-    body: "Inventories, hotbars, and menus that feel native to Roblox and make the next action clear.",
-    points: ["Responsive inventory systems", "Clear player feedback", "Mobile + desktop support"],
+    name: "Player UI",
+    category: "INTERACTION / STATE",
+    title: "Make the next action clear.",
+    description:
+      "Useful interfaces connect a player action to a predictable state change, clear feedback, and layouts that work across devices.",
+    steps: [
+      { title: "Choose", detail: "Make an action clear" },
+      { title: "Update", detail: "Change the right state" },
+      { title: "Confirm", detail: "Show useful feedback" },
+      { title: "Adapt", detail: "Fit every screen" },
+    ],
   },
 ];
 
@@ -170,30 +186,19 @@ function Home() {
           </div>
         </section>
 
-        <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 md:py-32">
-          <div className="section-heading mb-12 md:mb-16">
-            <div>
-              <p className="eyebrow mb-4">FOCUS AREAS</p>
-              <h2 className="section-title">Systems I work on.</h2>
+        <section id="work" className="work-section scroll-mt-24 border-y border-line">
+          <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+            <div className="section-heading mb-12 md:mb-16">
+              <div>
+                <p className="eyebrow mb-4">SYSTEM EXPLORER</p>
+                <h2 className="section-title">See the thinking behind the system.</h2>
+              </div>
+              <p className="section-intro">
+                Pick a focus area to explore a conceptual flow—from a player action to a dependable
+                result.
+              </p>
             </div>
-            <p className="section-intro">
-              From a single feature to a full system, the goal is the same: make it feel right and
-              keep it easy to build on.
-            </p>
-          </div>
-          <div className="work-grid">
-            {workAreas.map((area) => (
-              <article key={area.tag} className="work-card">
-                <p className="work-tag">{area.tag}</p>
-                <h3 className="work-title">{area.title}</h3>
-                <p className="work-body">{area.body}</p>
-                <ul className="work-points">
-                  {area.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+            <SystemExplorer />
           </div>
         </section>
 
@@ -288,6 +293,61 @@ function Home() {
           <span className="footer-caption">Full-stack Luau systems · Roblox</span>
         </div>
       </footer>
+    </div>
+  );
+}
+
+function SystemExplorer() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const study = systemStudies[activeIndex];
+
+  return (
+    <div className="study-explorer">
+      <nav className="study-index" aria-label="Choose a system concept">
+        <p className="study-index-heading">SELECT A FOCUS</p>
+        <div className="study-select-list">
+          {systemStudies.map((item, index) => (
+            <button
+              key={item.name}
+              type="button"
+              className="study-select"
+              aria-pressed={activeIndex === index}
+              onClick={() => setActiveIndex(index)}
+            >
+              <span className="study-select-number">0{index + 1}</span>
+              <span className="study-select-name">{item.name}</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        <p className="study-disclaimer">
+          Conceptual flows for discussion—not client project screenshots.
+        </p>
+      </nav>
+
+      <div className="study-detail" aria-live="polite" key={study.name}>
+        <div className="study-detail-meta">
+          <span>{study.category}</span>
+          <span>FLOW / 0{activeIndex + 1}</span>
+        </div>
+        <h3 className="study-title">{study.title}</h3>
+        <p className="study-description">{study.description}</p>
+        <div className="study-flow" aria-label={`${study.name} conceptual flow`}>
+          {study.steps.map((step, index) => (
+            <article className="study-step" key={step.title}>
+              <span className="study-step-number">0{index + 1}</span>
+              <h4 className="study-step-title">{step.title}</h4>
+              <p className="study-step-detail">{step.detail}</p>
+            </article>
+          ))}
+        </div>
+        <div className="study-footnote">
+          <span className="study-footnote-mark" aria-hidden="true" />
+          <span>Clear ownership</span>
+          <span className="study-footnote-divider" aria-hidden="true" />
+          <span>Predictable data flow</span>
+        </div>
+      </div>
     </div>
   );
 }
