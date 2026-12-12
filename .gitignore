@@ -1,5 +1,12 @@
 node_modules/
+.node_modules.lock
 .project_id
 .github_repo
 .env
 .env.*
+.grok/og-pending
+.grok/preview.log
+.grok/preview.pid
+.grok/status
+.vercel/output/
+screenshots/
