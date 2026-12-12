@@ -16,7 +16,7 @@ export const Route = createRootRoute({
         content:
           "Romeo builds full-stack Roblox systems in Luau for horror, combat, simulators, and UI. Thoughtful architecture, clear scope, and clean handoffs.",
       },
-      { name: "theme-color", content: "#080807" },
+      { name: "theme-color", content: "#f4f1e8" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

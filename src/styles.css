@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #080807;
-  --color-stone: #f0eee8;
-  --color-ash: #b2afa8;
-  --color-mist: #89867f;
-  --color-panel: #10100f;
-  --color-panel-2: #141412;
-  --color-line: #292925;
-  --color-signal: #a8b7aa;
+  --color-ink: #f4f1e8;
+  --color-stone: #22241f;
+  --color-ash: #53564e;
+  --color-mist: #77796f;
+  --color-panel: #eae7dd;
+  --color-panel-2: #fbfaf6;
+  --color-line: #d7d4ca;
+  --color-signal: #75866a;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "DM Serif Display", "Iowan Old Style", "Baskerville", "Times New Roman", serif;
 }
@@ -123,7 +123,7 @@
 }
 
 .button-light:hover {
-  background: #d7d4cc;
+  background: #363931;
 }
 
 .button-quiet {
@@ -200,7 +200,7 @@
 }
 
 .hero-title span {
-  color: var(--color-ash);
+  color: var(--color-signal);
   font-style: italic;
 }
 
@@ -227,8 +227,9 @@
 
 .diagram-frame {
   overflow: hidden;
-  border: 1px solid var(--color-line);
-  background: var(--color-panel);
+  border: 1px solid #30342d;
+  background: #171a16;
+  box-shadow: 0 24px 60px rgb(34 36 31 / 14%);
 }
 
 .system-diagram {
@@ -239,14 +240,14 @@
 
 .diagram-grid-line {
   fill: none;
-  stroke: var(--color-line);
-  stroke-opacity: 0.42;
+  stroke: #3a4036;
+  stroke-opacity: 0.58;
   stroke-width: 0.7;
 }
 
 .diagram-overline,
 .diagram-footer {
-  fill: var(--color-mist);
+  fill: #979d8e;
   font-family: var(--font-sans);
   font-size: 9px;
   font-weight: 700;
@@ -260,7 +261,7 @@
 
 .diagram-connector {
   fill: none;
-  stroke: var(--color-mist);
+  stroke: #9da494;
   stroke-dasharray: 3 5;
   stroke-width: 1.2;
   marker-end: url("#diagram-arrow");
@@ -272,13 +273,13 @@
 
 .diagram-arrowhead {
   fill: none;
-  stroke: var(--color-mist);
+  stroke: #9da494;
   stroke-width: 1.2;
 }
 
 .diagram-packet {
-  fill: var(--color-signal);
-  filter: drop-shadow(0 0 4px rgb(168 183 170 / 55%));
+  fill: #c5d2a7;
+  filter: drop-shadow(0 0 5px rgb(197 210 167 / 70%));
 }
 
 .diagram-packet-delay {
@@ -286,19 +287,19 @@
 }
 
 .diagram-node rect {
-  fill: var(--color-ink);
-  stroke: var(--color-line);
+  fill: #1d211c;
+  stroke: #3b4136;
   stroke-width: 1;
 }
 
 .diagram-node-primary rect {
-  fill: var(--color-panel-2);
-  stroke: var(--color-mist);
+  fill: #282e24;
+  stroke: #89937e;
   stroke-opacity: 0.7;
 }
 
 .diagram-node-indicator {
-  fill: var(--color-signal);
+  fill: #c5d2a7;
 }
 
 .diagram-node-label,
@@ -308,20 +309,20 @@
 }
 
 .diagram-node-label {
-  fill: var(--color-mist);
+  fill: #a5aa9d;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1px;
 }
 
 .diagram-node-title {
-  fill: var(--color-stone);
+  fill: #f0eee8;
   font-size: 14px;
   font-weight: 600;
 }
 
 .diagram-node-detail {
-  fill: var(--color-mist);
+  fill: #a5aa9d;
   font-size: 9px;
 }
 
@@ -552,13 +553,30 @@
 }
 
 .contact-panel {
-  border: 1px solid var(--color-line);
-  background: var(--color-panel);
+  border: 1px solid #30342d;
+  background: #171a16;
+  color: #f0eee8;
+  box-shadow: 0 24px 60px rgb(34 36 31 / 10%);
+}
+
+.contact-panel .eyebrow {
+  color: #a5aa9d;
+}
+
+.contact-panel .section-title,
+.contact-panel .contact-handle {
+  color: #f0eee8;
 }
 
 .contact-copy {
   font-size: 0.92rem;
   line-height: 1.75;
+}
+
+.contact-panel .contact-copy,
+.contact-panel .contact-note,
+.contact-panel .contact-only {
+  color: #a5aa9d;
 }
 
 .contact-row {
@@ -567,13 +585,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border: 1px solid var(--color-line);
-  background: var(--color-ink);
+  border: 1px solid #3b4136;
+  background: #11130f;
   padding: 12px 14px 12px 18px;
 }
 
 .contact-platform {
-  color: var(--color-mist);
+  color: #a5aa9d;
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -602,9 +620,14 @@
   font-size: 0.75rem;
 }
 
+.contact-panel .button-copy {
+  border-color: #3b4136;
+  color: #f0eee8;
+}
+
 .button-copy:hover {
-  border-color: var(--color-mist);
-  background: var(--color-panel-2);
+  border-color: #9da494;
+  background: #282e24;
 }
 
 .footer-caption {

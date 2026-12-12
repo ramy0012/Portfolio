@@ -132,7 +132,7 @@ function Home() {
       </header>
 
       <main id="top">
-        <section className="hero-section mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-20 md:min-h-[min(790px,calc(100svh-4.5rem))] md:grid-cols-[minmax(0,1.35fr)_minmax(240px,0.65fr)] md:gap-16 md:py-24">
+        <section className="hero-section mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-20 md:min-h-[min(790px,calc(100svh-4.5rem))] md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-10 md:py-24">
           <div className="hero-copy">
             <p className="eyebrow mb-7">
               <span className="eyebrow-line" aria-hidden="true" />
