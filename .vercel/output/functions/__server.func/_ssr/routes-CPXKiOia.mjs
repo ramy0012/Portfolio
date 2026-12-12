@@ -1,7 +1,7 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { K as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Check, i as Copy, r as Menu, t as X } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-DpX8FRjp.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-CPXKiOia.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var nav = [
@@ -41,7 +41,7 @@ function Home() {
 								children: item.label
 							}, item.href)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 								href: "#contact",
-								className: "inline-flex h-10 items-center bg-gold px-4 text-sm font-bold text-ink",
+								className: "press press-fill inline-flex h-10 items-center bg-stone px-4 text-sm font-bold text-ink",
 								children: "Contact"
 							})]
 						}),
@@ -64,7 +64,7 @@ function Home() {
 							children: item.label
 						}, item.href)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 							href: "#contact",
-							className: "inline-flex h-11 items-center justify-center bg-gold text-sm font-bold text-ink",
+							className: "press press-fill inline-flex h-11 items-center justify-center bg-stone text-sm font-bold text-ink",
 							onClick: () => setOpen(false),
 							children: "Contact"
 						})]
@@ -80,14 +80,14 @@ function Home() {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 								src: "/penthouse.jpg",
 								alt: "",
-								className: "pointer-events-none absolute inset-0 h-full w-full object-cover object-[70%_center]"
+								className: "hero-shot pointer-events-none absolute inset-0 h-full w-full object-cover object-[68%_center]"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "hero-veil pointer-events-none absolute inset-0" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "relative mx-auto w-full max-w-6xl px-6",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mb-5 text-xs font-bold tracking-[0.28em] text-gold",
+										className: "mb-5 text-xs font-bold tracking-[0.28em] text-mist",
 										children: "FULL-STACK LUAU · 4 YEARS"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
@@ -110,23 +110,20 @@ function Home() {
 										className: "mt-10 flex flex-col gap-3 sm:flex-row",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 											href: "#contact",
-											className: "inline-flex h-12 items-center justify-center bg-gold px-6 text-sm font-bold text-ink",
+											className: "press press-fill inline-flex h-12 items-center justify-center bg-stone px-6 text-sm font-bold text-ink",
 											children: "Start a project"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 											href: "#work",
-											className: "inline-flex h-12 items-center justify-center border border-line bg-ink/40 px-6 text-sm font-semibold text-stone backdrop-blur-sm",
+											className: "press inline-flex h-12 items-center justify-center border border-line bg-ink/40 px-6 text-sm font-semibold text-stone backdrop-blur-sm hover:bg-ink/70",
 											children: "View work"
 										})]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "mt-14 flex gap-12",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cred, {
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "mt-14",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cred, {
 											label: "Discord",
 											value: "romeothestar"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cred, {
-											label: "Roblox",
-											value: "XxromiostarxX"
-										})]
+										})
 									})
 								]
 							})
@@ -161,7 +158,7 @@ function Home() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "md:col-span-5",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mb-4 text-xs font-bold tracking-[0.22em] text-gold",
+								className: "mb-4 text-xs font-bold tracking-[0.22em] text-mist",
 								children: "ABOUT"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
 								className: "text-4xl font-bold leading-tight tracking-tight md:text-5xl",
@@ -185,7 +182,7 @@ function Home() {
 						className: "mx-auto max-w-6xl px-6 pb-24",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mb-4 text-xs font-bold tracking-[0.22em] text-gold",
+								className: "mb-4 text-xs font-bold tracking-[0.22em] text-mist",
 								children: "WORK"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
@@ -246,7 +243,7 @@ function Home() {
 							className: "mx-auto max-w-6xl px-6 py-24",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mb-4 text-xs font-bold tracking-[0.22em] text-gold",
+									className: "mb-4 text-xs font-bold tracking-[0.22em] text-mist",
 									children: "APPROACH"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
@@ -286,7 +283,7 @@ function Home() {
 						className: "mx-auto max-w-6xl px-6 py-24",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mb-4 text-xs font-bold tracking-[0.22em] text-gold",
+								className: "mb-4 text-xs font-bold tracking-[0.22em] text-mist",
 								children: "SERVICES"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
@@ -324,7 +321,7 @@ function Home() {
 										children: "Robux"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "mx-2 text-gold",
+										className: "mx-2 text-mist",
 										children: "·"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -344,7 +341,7 @@ function Home() {
 							className: "mx-auto max-w-2xl border border-line bg-panel px-6 py-14 md:px-12",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mb-4 text-center text-xs font-bold tracking-[0.22em] text-gold",
+									className: "mb-4 text-center text-xs font-bold tracking-[0.22em] text-mist",
 									children: "CONTACT"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
@@ -355,21 +352,17 @@ function Home() {
 									className: "mx-auto mt-5 max-w-md text-center text-base leading-relaxed text-ash",
 									children: "Game, the system you need, and any deadline. I’ll tell you if I’m the right fit and how I’d approach it."
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "mt-10 space-y-3",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Row, {
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "mt-10",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Row, {
 										platform: "Discord",
 										handle: "romeothestar",
-										note: "Preferred"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Row, {
-										platform: "Roblox",
-										handle: "XxromiostarxX",
-										note: "Also fine"
-									})]
+										note: "Only contact"
+									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "mt-8 text-center text-sm text-mist",
-									children: "Fastest on Discord. Copy the name and send enough context for a useful first reply."
+									children: "Message romeothestar. Include the game, the system, and any deadline."
 								})
 							]
 						})
@@ -394,7 +387,7 @@ function Home() {
 }
 function Cred({ label, value }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-		className: "text-[11px] font-bold tracking-[0.18em] text-gold",
+		className: "text-[11px] font-bold tracking-[0.18em] text-mist",
 		children: label.toUpperCase()
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 		className: "mt-1 text-sm font-medium text-stone",
@@ -417,7 +410,7 @@ function Work({ tag, title, body, points }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
 		className: "grid gap-3 py-10 md:grid-cols-12 md:gap-8",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-			className: "text-xs font-bold tracking-[0.16em] text-gold md:col-span-2",
+			className: "text-xs font-bold tracking-[0.16em] text-mist md:col-span-2",
 			children: tag.toUpperCase()
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "md:col-span-10",
@@ -444,7 +437,7 @@ function Work({ tag, title, body, points }) {
 function Step({ n, title, body }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-			className: "text-xs font-bold tracking-[0.16em] text-gold",
+			className: "text-xs font-bold tracking-[0.16em] text-mist",
 			children: n
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
@@ -459,10 +452,10 @@ function Step({ n, title, body }) {
 }
 function Card({ title, body, mark }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
-		className: "relative border border-line bg-panel-2 p-7",
+		className: "lift relative border border-line bg-panel-2 p-7",
 		children: [
 			mark ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: "absolute right-5 top-5 text-[11px] font-bold tracking-[0.14em] text-gold",
+				className: "absolute right-5 top-5 text-[11px] font-bold tracking-[0.14em] text-mist",
 				children: mark.toUpperCase()
 			}) : null,
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
@@ -506,7 +499,7 @@ function Row({ platform, handle, note }) {
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: copy,
-				className: "inline-flex h-10 items-center gap-2 border border-line px-3 text-sm font-semibold text-stone",
+				className: "press inline-flex h-10 items-center gap-2 border border-line px-3 text-sm font-semibold text-stone hover:bg-stone hover:text-ink",
 				children: [copied ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { size: 14 }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { size: 14 }), copied ? "Copied" : "Copy"]
 			})]
 		})]
