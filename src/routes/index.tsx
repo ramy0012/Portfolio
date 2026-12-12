@@ -1,13 +1,71 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Check, Copy, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Copy, Menu, X } from "lucide-react";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 const nav = [
-  { href: "#work", label: "Work" },
-  { href: "#approach", label: "Approach" },
+  { href: "#work", label: "Focus" },
+  { href: "#approach", label: "Process" },
   { href: "#services", label: "Services" },
+];
+
+const workAreas = [
+  {
+    tag: "01 / HORROR",
+    title: "Atmosphere & AI",
+    body: "Stalker behavior, tension loops, dynamic lighting, and player state machines. Build dread through the systems, not cheap jumpscares.",
+    points: [
+      "Behavior-driven enemy AI",
+      "Client prediction + server validation",
+      "Performance-conscious architecture",
+    ],
+  },
+  {
+    tag: "02 / COMBAT",
+    title: "Responsive combat",
+    body: "Melee and ability-driven frameworks shaped around feel, timing, and fairness under latency.",
+    points: [
+      "Combo & ability systems",
+      "Hit validation & lag compensation",
+      "VFX / SFX integration",
+    ],
+  },
+  {
+    tag: "03 / SIMULATORS",
+    title: "Progression systems",
+    body: "Core loops, DataStore architecture, and monetization designed to remain understandable as a game grows.",
+    points: [
+      "Session-safe DataStore patterns",
+      "Rebirth / prestige systems",
+      "Pet, egg, inventory systems",
+    ],
+  },
+  {
+    tag: "04 / UI",
+    title: "Player interfaces",
+    body: "Inventories, hotbars, and menus that feel native to Roblox and make the next action clear.",
+    points: ["Responsive inventory systems", "Clear player feedback", "Mobile + desktop support"],
+  },
+];
+
+const services = [
+  {
+    title: "Full system builds",
+    body: "End-to-end combat, horror, simulator, or UI systems — from architecture through implementation.",
+  },
+  {
+    title: "Architecture & refactor",
+    body: "Restructure hard-to-extend systems so new features can land cleanly.",
+  },
+  {
+    title: "Feature implementation",
+    body: "Design and integrate a focused system into the foundation you already have.",
+  },
+  {
+    title: "Ongoing collaboration",
+    body: "Longer-term work, with systems iterated alongside the rest of the game.",
+  },
 ];
 
 function Home() {
@@ -15,330 +73,300 @@ function Home() {
 
   return (
     <div className="min-h-screen bg-ink text-stone">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/75 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <a href="#top" className="text-sm font-bold tracking-[0.28em]">
-            ROMEO
+      <header className="site-header sticky inset-x-0 top-0 z-50 border-b border-line/80 bg-ink/90 backdrop-blur-md">
+        <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-6">
+          <a href="#top" className="brand-lockup" aria-label="Romeo, back to top">
+            <span className="brand-name">ROMEO</span>
+            <span className="brand-divider" aria-hidden="true" />
+            <span className="brand-description">LUAU DEVELOPER</span>
           </a>
-          <nav className="hidden items-center gap-9 md:flex">
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
             {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-ash transition-colors hover:text-stone"
-              >
+              <a key={item.href} href={item.href} className="nav-link">
                 {item.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              className="press press-fill inline-flex h-10 items-center bg-stone px-4 text-sm font-bold text-ink"
-            >
-              Contact
+            <a href="#contact" className="button button-small button-light">
+              Get in touch <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </nav>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center border border-line md:hidden"
+            className="menu-button grid size-11 place-items-center border border-line md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen((value) => !value)}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
         {open ? (
-          <div className="border-t border-line bg-ink px-6 py-5 md:hidden">
-            <div className="flex flex-col gap-4">
+          <nav
+            id="mobile-navigation"
+            className="mobile-navigation border-t border-line bg-ink px-6 py-5 md:hidden"
+            aria-label="Mobile navigation"
+          >
+            <div className="mx-auto flex max-w-6xl flex-col gap-2">
               {nav.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="text-base text-ash"
+                  className="mobile-nav-link"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
+                  <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               ))}
               <a
                 href="#contact"
-                className="press press-fill inline-flex h-11 items-center justify-center bg-stone text-sm font-bold text-ink"
+                className="button button-light mt-3 justify-center"
                 onClick={() => setOpen(false)}
               >
-                Contact
+                Get in touch <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
-          </div>
+          </nav>
         ) : null}
       </header>
 
       <main id="top">
-        <section className="relative flex min-h-screen items-end overflow-hidden pb-16 pt-28 md:items-center md:pb-20">
-          <img
-            src="/penthouse.jpg"
-            alt=""
-            className="hero-shot pointer-events-none absolute inset-0 h-full w-full object-cover object-[68%_center]"
-          />
-          <div className="hero-veil pointer-events-none absolute inset-0" />
-          <div className="relative mx-auto w-full max-w-6xl px-6">
-            <p className="mb-5 text-xs font-bold tracking-[0.28em] text-mist">
-              FULL-STACK LUAU · 4 YEARS
+        <section className="hero-section mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-20 md:min-h-[min(790px,calc(100svh-4.5rem))] md:grid-cols-[minmax(0,1.35fr)_minmax(240px,0.65fr)] md:gap-16 md:py-24">
+          <div className="hero-copy">
+            <p className="eyebrow mb-7">
+              <span className="eyebrow-line" aria-hidden="true" />
+              INDEPENDENT ROBLOX DEVELOPER
             </p>
-            <h1 className="max-w-3xl text-5xl font-extrabold leading-[0.98] tracking-tight text-stone md:text-7xl">
-              I build systems
+            <h1 className="hero-title max-w-3xl text-5xl font-medium leading-[0.98] tracking-tight text-balance sm:text-6xl md:text-7xl">
+              Roblox systems,
               <br />
-              that don’t break.
+              <span>built with intention.</span>
             </h1>
-            <p className="mt-7 max-w-md text-lg font-medium leading-relaxed text-ash">
-              Horror. Combat. Simulators. UI.
-              <br />
-              Clean architecture. Production code. No mess left behind.
+            <p className="hero-lede mt-7 max-w-xl text-base leading-relaxed sm:text-lg">
+              Full-stack Luau for horror, combat, simulator, and UI projects. Thoughtful
+              architecture, clear scope, and a clean handoff.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#contact"
-                className="press press-fill inline-flex h-12 items-center justify-center bg-stone px-6 text-sm font-bold text-ink"
-              >
-                Start a project
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#contact" className="button button-light">
+                Discuss a project <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-              <a
-                href="#work"
-                className="press inline-flex h-12 items-center justify-center border border-line bg-ink/40 px-6 text-sm font-semibold text-stone backdrop-blur-sm hover:bg-ink/70"
-              >
-                View work
+              <a href="#work" className="button button-quiet">
+                Explore focus areas <ArrowDown size={15} aria-hidden="true" />
               </a>
             </div>
-            <div className="mt-14">
-              <Cred label="Discord" value="romeothestar" />
+          </div>
+
+          <aside className="hero-aside" aria-label="About Romeo">
+            <div className="hero-aside-top">
+              <span className="eyebrow">A PRACTICAL APPROACH</span>
+              <span className="hero-aside-index">01 — 04</span>
+            </div>
+            <p className="hero-aside-quote">
+              “Keep the system understandable, the scope clear, and the handoff clean.”
+            </p>
+            <div className="hero-facts">
+              <div className="hero-fact">
+                <span className="hero-fact-label">Experience</span>
+                <span className="hero-fact-value">4+ years in Luau</span>
+              </div>
+              <div className="hero-fact">
+                <span className="hero-fact-label">Development</span>
+                <span className="hero-fact-value">Client + server</span>
+              </div>
+              <div className="hero-fact">
+                <span className="hero-fact-label">Platform</span>
+                <span className="hero-fact-value">Roblox</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section className="about-section border-y border-line bg-panel" aria-label="About">
+          <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-16 md:py-16">
+            <p className="eyebrow">ENGINEERING, NOT JUST SCRIPTS</p>
+            <p className="about-statement">
+              I treat Roblox like a real engine: clear ownership, predictable data flow, and systems
+              that stay maintainable as the game grows.
+            </p>
+          </div>
+        </section>
+
+        <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 md:py-32">
+          <div className="section-heading mb-12 md:mb-16">
+            <div>
+              <p className="eyebrow mb-4">FOCUS AREAS</p>
+              <h2 className="section-title">Systems I work on.</h2>
+            </div>
+            <p className="section-intro">
+              From a single feature to a full system, the goal is the same: make it feel right and
+              keep it easy to build on.
+            </p>
+          </div>
+          <div className="work-grid">
+            {workAreas.map((area) => (
+              <article key={area.tag} className="work-card">
+                <p className="work-tag">{area.tag}</p>
+                <h3 className="work-title">{area.title}</h3>
+                <p className="work-body">{area.body}</p>
+                <ul className="work-points">
+                  {area.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="approach"
+          className="approach-section scroll-mt-24 border-y border-line bg-panel"
+        >
+          <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+            <div className="section-heading mb-12 md:mb-16">
+              <div>
+                <p className="eyebrow mb-4">PROCESS</p>
+                <h2 className="section-title">Clear from the start.</h2>
+              </div>
+              <p className="section-intro">
+                Good collaboration starts with a shared definition of the problem and what done
+                should look like.
+              </p>
+            </div>
+            <div className="steps-grid">
+              <Step
+                n="01"
+                title="Scope clearly"
+                body="Agree on what the system needs to do and how success will be measured."
+              />
+              <Step
+                n="02"
+                title="Design the structure"
+                body="Set module boundaries, data flow, and ownership before complexity accumulates."
+              />
+              <Step
+                n="03"
+                title="Build & refine"
+                body="Get the core working, then tune edge cases, feel, and performance."
+              />
+              <Step
+                n="04"
+                title="Hand off cleanly"
+                body="Leave readable systems with clear extension points — not a black box."
+              />
             </div>
           </div>
         </section>
 
-        <section className="border-y border-line bg-panel">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 py-10 md:grid-cols-4">
-            <Stat strong="4+" label="Years pure Luau" />
-            <Stat strong="Full-stack" label="Client + server" />
-            <Stat strong="Self-taught" label="No crutches" />
-            <Stat strong="Hire" label="Robux · Gift cards" />
-          </div>
-        </section>
-
-        <section className="mx-auto grid max-w-6xl gap-10 px-6 py-24 md:grid-cols-12 md:gap-16">
-          <div className="md:col-span-5">
-            <p className="mb-4 text-xs font-bold tracking-[0.22em] text-mist">ABOUT</p>
-            <h2 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-              I treat Roblox
-              <br />
-              like a real engine.
-            </h2>
-          </div>
-          <div className="space-y-5 text-base leading-relaxed text-ash md:col-span-7 md:pt-8">
-            <p>
-              Most Roblox codebases start clean and slowly rot. I write systems with clear ownership,
-              predictable data flow, and boundaries that stay maintainable.
-            </p>
-            <p>
-              Four years of pure Luau, written by hand. That still shows in how I structure modules,
-              handle state, and keep performance honest.
-            </p>
-            <p>
-              Tools speed me up. They do not replace understanding the problem.
-            </p>
-          </div>
-        </section>
-
-        <section id="work" className="mx-auto max-w-6xl px-6 pb-24">
-          <p className="mb-4 text-xs font-bold tracking-[0.22em] text-mist">WORK</p>
-          <h2 className="mb-10 text-4xl font-bold tracking-tight md:text-5xl">Systems I ship.</h2>
-          <div className="divide-y divide-line border-y border-line">
-            <Work
-              tag="Horror"
-              title="Atmosphere & AI systems"
-              body="Stalker behavior, tension loops, dynamic lighting, and player state machines. Dread through systems, not cheap jumpscares."
-              points={["Behavior-driven enemy AI", "Client prediction + server validation", "Performance-conscious architecture"]}
-            />
-            <Work
-              tag="Combat"
-              title="Fight frameworks"
-              body="From responsive melee to ability-driven combat. Feel, timing, and fairness under latency."
-              points={["Combo & ability systems", "Hit validation & lag compensation", "Clean VFX / SFX integration"]}
-            />
-            <Work
-              tag="Simulators"
-              title="Progression engines"
-              body="Core loops, DataStore architecture, and monetization that scales without becoming unmaintainable."
-              points={["Session-safe DataStore patterns", "Rebirth / prestige systems", "Pet, egg, inventory systems"]}
-            />
-            <Work
-              tag="UI"
-              title="Player interfaces"
-              body="Inventories, hotbars, and menus that feel native to Roblox and still look intentional."
-              points={["Responsive inventory systems", "Feedback that doesn’t fight the player", "Mobile + desktop ready"]}
-            />
-          </div>
-        </section>
-
-        <section id="approach" className="border-y border-line bg-panel">
-          <div className="mx-auto max-w-6xl px-6 py-24">
-            <p className="mb-4 text-xs font-bold tracking-[0.22em] text-mist">APPROACH</p>
-            <h2 className="mb-12 text-4xl font-bold tracking-tight md:text-5xl">How the work happens.</h2>
-            <div className="grid gap-10 md:grid-cols-4">
-              <Step n="01" title="Scope clearly" body="Define exactly what the system needs to do and what success looks like before any code is written." />
-              <Step n="02" title="Architecture first" body="Module boundaries, data flow, and ownership designed so the system stays maintainable." />
-              <Step n="03" title="Build & iterate" body="Core functionality ships early. We refine feel, edge cases, and polish in the open." />
-              <Step n="04" title="Hand-off clean" body="You get readable systems with clear extension points — not a black box." />
+        <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 md:py-32">
+          <div className="section-heading mb-12 md:mb-16">
+            <div>
+              <p className="eyebrow mb-4">SERVICES</p>
+              <h2 className="section-title">Ways to work together.</h2>
             </div>
+            <p className="section-intro">
+              Start with a defined need. We can agree on scope and payment before work begins.
+            </p>
           </div>
-        </section>
-
-        <section id="services" className="mx-auto max-w-6xl px-6 py-24">
-          <p className="mb-4 text-xs font-bold tracking-[0.22em] text-mist">SERVICES</p>
-          <h2 className="mb-10 text-4xl font-bold tracking-tight md:text-5xl">Ways to work together.</h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            <Card title="Full system builds" body="End-to-end combat, horror, simulator, or UI systems — architecture through production-ready code." />
-            <Card title="Architecture & refactor" body="Your systems are getting hard to extend. I restructure them so new features land cleanly." />
-            <Card title="Feature implementation" body="You already have a foundation. You need one system designed and integrated properly." />
-            <Card
-              title="Ongoing collaboration"
-              body="Longer-term work. I own systems and iterate with you as the game evolves."
-              mark="Most common"
-            />
+          <div className="services-grid">
+            {services.map((service, index) => (
+              <Card
+                key={service.title}
+                n={`0${index + 1}`}
+                title={service.title}
+                body={service.body}
+              />
+            ))}
           </div>
-          <p className="mt-10 text-center text-sm leading-relaxed text-mist">
-            Accepted: <span className="font-semibold text-stone">Robux</span>
-            <span className="mx-2 text-mist">·</span>
-            <span className="font-semibold text-stone">Gift Cards</span>
-            <br />
-            Clear scope before work begins. No surprise invoices.
+          <p className="payment-note">
+            Payment accepted in <strong>Robux</strong> or <strong>gift cards</strong>.
           </p>
         </section>
 
-        <section id="contact" className="px-6 pb-24">
-          <div className="mx-auto max-w-2xl border border-line bg-panel px-6 py-14 md:px-12">
-            <p className="mb-4 text-center text-xs font-bold tracking-[0.22em] text-mist">CONTACT</p>
-            <h2 className="text-center text-4xl font-bold tracking-tight">Tell me what you’re building.</h2>
-            <p className="mx-auto mt-5 max-w-md text-center text-base leading-relaxed text-ash">
-              Game, the system you need, and any deadline. I’ll tell you if I’m the right fit and how I’d
-              approach it.
-            </p>
-            <div className="mt-10">
-              <Row platform="Discord" handle="romeothestar" note="Only contact" />
+        <section id="contact" className="contact-section scroll-mt-24 px-6 pb-24 md:pb-32">
+          <div className="contact-panel mx-auto grid max-w-6xl gap-10 px-6 py-12 md:grid-cols-[1fr_0.8fr] md:items-end md:gap-16 md:px-12 md:py-16">
+            <div>
+              <p className="eyebrow mb-4">CONTACT</p>
+              <h2 className="section-title max-w-xl">Tell me what you’re building.</h2>
+              <p className="contact-copy mt-5 max-w-lg">
+                Share the game, the system you need, and any deadline. I’ll let you know if I’m the
+                right fit and how I’d approach it.
+              </p>
             </div>
-            <p className="mt-8 text-center text-sm text-mist">
-              Message romeothestar. Include the game, the system, and any deadline.
-            </p>
+            <div>
+              <Row platform="Discord" handle="romeothestar" note="Only contact" />
+              <p className="contact-note mt-4">
+                Include the game, the system, and any deadline in your message.
+              </p>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-7">
-          <span className="text-sm font-bold tracking-[0.22em]">ROMEO</span>
-          <span className="text-sm text-mist">Full-stack Luau systems</span>
+      <footer className="site-footer border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-7 sm:flex-row sm:items-center sm:justify-between">
+          <span className="footer-brand">ROMEO</span>
+          <span className="footer-caption">Full-stack Luau systems · Roblox</span>
         </div>
       </footer>
     </div>
   );
 }
 
-function Cred({ label, value }: { label: string; value: string }) {
+function Step({ n, title, body }: { n: string; title: string; body: string }) {
   return (
-    <div>
-      <p className="text-[11px] font-bold tracking-[0.18em] text-mist">{label.toUpperCase()}</p>
-      <p className="mt-1 text-sm font-medium text-stone">{value}</p>
-    </div>
-  );
-}
-
-function Stat({ strong, label }: { strong: string; label: string }) {
-  return (
-    <div className="text-center">
-      <p className="text-lg font-bold text-stone">{strong}</p>
-      <p className="mt-1 text-xs text-mist">{label}</p>
-    </div>
-  );
-}
-
-function Work({
-  tag,
-  title,
-  body,
-  points,
-}: {
-  tag: string;
-  title: string;
-  body: string;
-  points: string[];
-}) {
-  return (
-    <article className="grid gap-3 py-10 md:grid-cols-12 md:gap-8">
-      <p className="text-xs font-bold tracking-[0.16em] text-mist md:col-span-2">{tag.toUpperCase()}</p>
-      <div className="md:col-span-10">
-        <h3 className="text-2xl font-bold tracking-tight">{title}</h3>
-        <p className="mt-3 max-w-xl text-base leading-relaxed text-ash">{body}</p>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-          {points.map((p) => (
-            <li key={p} className="text-sm text-mist">
-              {p}
-            </li>
-          ))}
-        </ul>
-      </div>
+    <article className="step">
+      <p className="step-number">{n}</p>
+      <h3 className="step-title">{title}</h3>
+      <p className="step-body">{body}</p>
     </article>
   );
 }
 
-function Step({ n, title, body }: { n: string; title: string; body: string }) {
+function Card({ n, title, body }: { n: string; title: string; body: string }) {
   return (
-    <div>
-      <p className="text-xs font-bold tracking-[0.16em] text-mist">{n}</p>
-      <h3 className="mt-4 text-lg font-bold">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-ash">{body}</p>
-    </div>
-  );
-}
-
-function Card({ title, body, mark }: { title: string; body: string; mark?: string }) {
-  return (
-    <article className="lift relative border border-line bg-panel-2 p-7">
-      {mark ? (
-        <span className="absolute right-5 top-5 text-[11px] font-bold tracking-[0.14em] text-mist">
-          {mark.toUpperCase()}
-        </span>
-      ) : null}
-      <h3 className="pr-24 text-lg font-bold">{title}</h3>
-      <p className="mt-3 text-sm leading-relaxed text-ash">{body}</p>
+    <article className="service-card">
+      <p className="service-number">{n}</p>
+      <h3 className="service-title">{title}</h3>
+      <p className="service-body">{body}</p>
     </article>
   );
 }
 
 function Row({ platform, handle, note }: { platform: string; handle: string; note: string }) {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(handle);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
+      setCopyState("copied");
+      window.setTimeout(() => setCopyState("idle"), 1600);
     } catch {
-      setCopied(false);
+      setCopyState("failed");
+      window.setTimeout(() => setCopyState("idle"), 2400);
     }
   }
 
+  const buttonLabel =
+    copyState === "copied" ? "Copied" : copyState === "failed" ? "Copy unavailable" : "Copy";
+
   return (
-    <div className="flex items-center justify-between gap-4 border border-line bg-ink px-5 py-4">
+    <div className="contact-row">
       <div className="min-w-0">
-        <p className="text-[11px] font-bold tracking-[0.16em] text-mist">{platform.toUpperCase()}</p>
-        <p className="mt-1 truncate text-base font-semibold">{handle}</p>
+        <p className="contact-platform">{platform}</p>
+        <p className="contact-handle">{handle}</p>
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        <p className="hidden text-sm text-ash sm:block">{note}</p>
+        <p className="contact-only hidden sm:block">{note}</p>
         <button
           type="button"
           onClick={copy}
-          className="press inline-flex h-10 items-center gap-2 border border-line px-3 text-sm font-semibold text-stone hover:bg-stone hover:text-ink"
+          className="button button-copy"
+          aria-label={`${buttonLabel} ${platform} username`}
         >
-          {copied ? <Check size={14} /> : <Copy size={14} />}
-          {copied ? "Copied" : "Copy"}
+          {copyState === "copied" ? <Check size={14} /> : <Copy size={14} />}
+          {buttonLabel}
         </button>
       </div>
     </div>
