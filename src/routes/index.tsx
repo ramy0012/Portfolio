@@ -157,29 +157,7 @@ function Home() {
             </div>
           </div>
 
-          <aside className="hero-aside" aria-label="About Romeo">
-            <div className="hero-aside-top">
-              <span className="eyebrow">A PRACTICAL APPROACH</span>
-              <span className="hero-aside-index">01 — 04</span>
-            </div>
-            <p className="hero-aside-quote">
-              “Keep the system understandable, the scope clear, and the handoff clean.”
-            </p>
-            <div className="hero-facts">
-              <div className="hero-fact">
-                <span className="hero-fact-label">Experience</span>
-                <span className="hero-fact-value">4+ years in Luau</span>
-              </div>
-              <div className="hero-fact">
-                <span className="hero-fact-label">Development</span>
-                <span className="hero-fact-value">Client + server</span>
-              </div>
-              <div className="hero-fact">
-                <span className="hero-fact-label">Platform</span>
-                <span className="hero-fact-value">Roblox</span>
-              </div>
-            </div>
-          </aside>
+          <SystemDiagram />
         </section>
 
         <section className="about-section border-y border-line bg-panel" aria-label="About">
@@ -311,6 +289,139 @@ function Home() {
         </div>
       </footer>
     </div>
+  );
+}
+
+function SystemDiagram() {
+  return (
+    <figure className="system-figure">
+      <div className="diagram-heading">
+        <p className="eyebrow">SYSTEMS, BY DESIGN</p>
+        <span className="diagram-index">FIG. 001</span>
+      </div>
+      <div className="diagram-frame">
+        <svg
+          className="system-diagram"
+          viewBox="0 0 560 390"
+          role="img"
+          aria-labelledby="diagram-title diagram-description"
+        >
+          <title id="diagram-title">A conceptual Roblox system flow</title>
+          <desc id="diagram-description">
+            Player input moves through server-side validation into shared game state and persistent
+            data.
+          </desc>
+          <defs>
+            <pattern id="diagram-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M 28 0 L 0 0 0 28" className="diagram-grid-line" />
+            </pattern>
+            <marker
+              id="diagram-arrow"
+              markerWidth="7"
+              markerHeight="7"
+              refX="5"
+              refY="3.5"
+              orient="auto"
+            >
+              <path d="M0,0 L6,3.5 L0,7" className="diagram-arrowhead" />
+            </marker>
+          </defs>
+          <rect width="560" height="390" fill="url(#diagram-grid)" />
+          <text x="26" y="34" className="diagram-overline">
+            A CONCEPTUAL SYSTEM FLOW
+          </text>
+          <text x="534" y="34" textAnchor="end" className="diagram-overline">
+            CLIENT / SERVER
+          </text>
+
+          <path
+            d="M188 124 H224 V172"
+            className="diagram-connector"
+            markerEnd="url(#diagram-arrow)"
+          />
+          <path
+            d="M336 172 V124 H370"
+            className="diagram-connector"
+            markerEnd="url(#diagram-arrow)"
+          />
+          <path d="M452 162 V228" className="diagram-connector" markerEnd="url(#diagram-arrow)" />
+          <path
+            d="M370 270 H336 V238"
+            className="diagram-connector diagram-connector-return"
+            markerEnd="url(#diagram-arrow)"
+          />
+          <circle r="3" className="diagram-packet">
+            <animateMotion dur="5s" repeatCount="indefinite" path="M188 124 H224 V172" />
+          </circle>
+          <circle r="3" className="diagram-packet diagram-packet-delay">
+            <animateMotion
+              dur="5s"
+              repeatCount="indefinite"
+              begin="1.6s"
+              path="M336 172 V124 H370"
+            />
+          </circle>
+
+          <g className="diagram-node">
+            <rect x="26" y="86" width="162" height="76" rx="3" />
+            <circle cx="47" cy="111" r="4" className="diagram-node-indicator" />
+            <text x="60" y="115" className="diagram-node-label">
+              CLIENT
+            </text>
+            <text x="46" y="143" className="diagram-node-title">
+              Player input
+            </text>
+          </g>
+
+          <g className="diagram-node diagram-node-primary">
+            <rect x="224" y="148" width="112" height="90" rx="3" />
+            <circle cx="246" cy="174" r="4" className="diagram-node-indicator" />
+            <text x="259" y="178" className="diagram-node-label">
+              SERVER
+            </text>
+            <text x="244" y="207" className="diagram-node-title">
+              Validate
+            </text>
+            <text x="244" y="224" className="diagram-node-detail">
+              Rules · state
+            </text>
+          </g>
+
+          <g className="diagram-node">
+            <rect x="370" y="86" width="164" height="76" rx="3" />
+            <circle cx="391" cy="111" r="4" className="diagram-node-indicator" />
+            <text x="404" y="115" className="diagram-node-label">
+              GAME STATE
+            </text>
+            <text x="390" y="143" className="diagram-node-title">
+              Shared world
+            </text>
+          </g>
+
+          <g className="diagram-node">
+            <rect x="370" y="228" width="164" height="76" rx="3" />
+            <circle cx="391" cy="253" r="4" className="diagram-node-indicator" />
+            <text x="404" y="257" className="diagram-node-label">
+              PERSISTENCE
+            </text>
+            <text x="390" y="285" className="diagram-node-title">
+              Player data
+            </text>
+          </g>
+
+          <text x="26" y="354" className="diagram-footer">
+            CLEAR BOUNDARIES. PREDICTABLE DATA FLOW.
+          </text>
+          <text x="534" y="354" textAnchor="end" className="diagram-footer">
+            LUAU / ROBLOX
+          </text>
+        </svg>
+      </div>
+      <figcaption className="diagram-caption">
+        <span>Reliable systems start with clear ownership.</span>
+        <span>4+ years in Luau</span>
+      </figcaption>
+    </figure>
   );
 }
 

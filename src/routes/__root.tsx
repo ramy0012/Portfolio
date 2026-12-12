@@ -14,15 +14,17 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Romeo. Four years of production Luau. Horror, combat, simulators, and UI systems built with clean architecture.",
+          "Romeo builds full-stack Roblox systems in Luau for horror, combat, simulators, and UI. Thoughtful architecture, clear scope, and clean handoffs.",
       },
-      { name: "theme-color", content: "#050505" },
+      { name: "theme-color", content: "#080807" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
